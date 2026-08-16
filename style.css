@@ -1,0 +1,597 @@
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   HTML
+======================================== */
+
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 255, 255, 0.8),
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #ffe8f0 0%,
+            #ffd4e2 50%,
+            #ffc5d8 100%
+        );
+
+    position: relative;
+
+    overflow-x: hidden;
+}
+
+
+/* ========================================
+   FLOWER CONTAINER
+======================================== */
+
+#flower-container {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   MAIN PAGE
+======================================== */
+
+.love-container {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+/* ========================================
+   MAIN CARD
+======================================== */
+
+.love-card {
+    position: relative;
+
+    width: min(90vw, 600px);
+
+    min-height: 650px;
+
+    padding: 50px 40px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        rgba(255, 255, 255, 0.82);
+
+    border:
+        2px solid
+        rgba(255, 255, 255, 0.9);
+
+    border-radius: 32px;
+
+    box-shadow:
+        0 25px 70px
+        rgba(210, 70, 120, 0.18);
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    animation:
+        cardAppear 0.8s ease;
+}
+
+
+/* ========================================
+   TITLE
+======================================== */
+
+.love-card h1 {
+    color: #d94f7d;
+
+    font-size:
+        clamp(34px, 5vw, 50px);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 4px 10px
+        rgba(217, 79, 125, 0.15);
+}
+
+
+/* ========================================
+   STICKER
+======================================== */
+
+.sticker-container {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+
+.crying-sticker {
+    width: 240px;
+
+    max-width: 70vw;
+
+    height: auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 10px 20px
+            rgba(180, 70, 100, 0.15)
+        );
+
+    animation:
+        stickerFloat
+        3s
+        ease-in-out
+        infinite;
+}
+
+
+/* ========================================
+   QUESTION
+======================================== */
+
+.question-text {
+    color: #8f5268;
+
+    font-size: 18px;
+
+    font-weight: 500;
+
+    margin-bottom: 15px;
+}
+
+
+/* ========================================
+   BUTTON AREA
+======================================== */
+
+.button-container {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 430px;
+
+    height: 150px;
+
+    margin-top: 5px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    gap: 20px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+}
+
+
+/* ========================================
+   BUTTON
+======================================== */
+
+.answer-button {
+    min-width: 130px;
+
+    padding: 14px 28px;
+
+    border-radius: 50px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* ========================================
+   YES BUTTON
+======================================== */
+
+.yes-button {
+    color: white;
+
+    border: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff6f9c,
+            #e9477a
+        );
+
+    box-shadow:
+        0 10px 25px
+        rgba(233, 71, 122, 0.3);
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+.yes-button:hover {
+    transform:
+        translateY(-4px)
+        scale(1.05);
+
+    box-shadow:
+        0 14px 30px
+        rgba(233, 71, 122, 0.4);
+}
+
+
+.yes-button:active {
+    transform: scale(0.95);
+}
+
+
+/* ========================================
+   NO BUTTON
+======================================== */
+
+.no-button {
+    color: #c65376;
+
+    background: white;
+
+    border:
+        2px solid
+        #f3a7bc;
+
+    box-shadow:
+        0 8px 18px
+        rgba(190, 80, 110, 0.12);
+
+    z-index: 6;
+}
+
+
+.no-button:hover {
+    background: #fff5f8;
+}
+
+
+/* ========================================
+   FALLING FLOWERS
+======================================== */
+
+.falling-flower {
+    position: absolute;
+
+    top: -60px;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    opacity: 0;
+
+    animation-name: flowerFall;
+
+    animation-timing-function: linear;
+
+    animation-fill-mode: forwards;
+
+    will-change:
+        transform,
+        opacity;
+
+    filter:
+        drop-shadow(
+            0 3px 5px
+            rgba(200, 80, 120, 0.15)
+        );
+}
+
+
+/* ========================================
+   FLOWER FALL
+======================================== */
+
+@keyframes flowerFall {
+
+    0% {
+
+        transform:
+            translate3d(
+                0,
+                -60px,
+                0
+            )
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+
+        opacity: 0.8;
+    }
+
+    25% {
+
+        transform:
+            translate3d(
+                30px,
+                25vh,
+                0
+            )
+            rotate(90deg);
+    }
+
+    50% {
+
+        transform:
+            translate3d(
+                -30px,
+                50vh,
+                0
+            )
+            rotate(180deg);
+    }
+
+    75% {
+
+        transform:
+            translate3d(
+                35px,
+                75vh,
+                0
+            )
+            rotate(270deg);
+    }
+
+    100% {
+
+        transform:
+            translate3d(
+                -25px,
+                115vh,
+                0
+            )
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   CARD APPEAR
+======================================== */
+
+@keyframes cardAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.95);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ========================================
+   STICKER FLOAT
+======================================== */
+
+@keyframes stickerFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            translateY(-8px);
+    }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .love-container {
+
+        min-height: 100vh;
+
+        padding: 15px;
+    }
+
+
+    .love-card {
+
+        width: 94vw;
+
+        min-height: 580px;
+
+        padding:
+            35px 20px;
+
+        border-radius: 28px;
+    }
+
+
+    .love-card h1 {
+
+        font-size: 32px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .crying-sticker {
+
+        width: 190px;
+    }
+
+
+    .question-text {
+
+        font-size: 16px;
+    }
+
+
+    .button-container {
+
+        height: 140px;
+
+        max-width: 100%;
+    }
+
+
+    .answer-button {
+
+        min-width: 115px;
+
+        padding:
+            13px 20px;
+
+        font-size: 15px;
+    }
+}
+
+
+/* ========================================
+   SMALL PHONE
+======================================== */
+
+@media (max-width: 380px) {
+
+    .love-card {
+
+        min-height: 520px;
+
+        padding:
+            28px 15px;
+    }
+
+
+    .love-card h1 {
+
+        font-size: 28px;
+    }
+
+
+    .crying-sticker {
+
+        width: 160px;
+    }
+
+
+    .button-container {
+
+        height: 125px;
+    }
+
+
+    .answer-button {
+
+        min-width: 105px;
+
+        padding:
+            11px 16px;
+    }
+}
